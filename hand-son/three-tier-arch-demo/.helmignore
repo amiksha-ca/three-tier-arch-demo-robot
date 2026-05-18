@@ -1,0 +1,29 @@
+*.so
+    *.pyc
+    __pycache__/
+    venv/
+    .venv/
+    .git/
+    node_modules/
+    ```
+
+3.  **Rerun your installation:**
+    ```bash
+    helm install robot-shop . --namespace robot-shop --create-namespace
+    ```
+
+---
+
+### Why is that file there?
+The file `_awscrt.abi3.so` is part of the **AWS Common Runtime (CRT)**. It likely ended up in your project folder because:
+*   You created a Python virtual environment (`venv`) inside your project folder.
+*   You installed the `aws-cli` or `boto3` via pip locally.
+
+
+
+### Alternative: Point to the specific Chart folder
+If your directory structure looks like this:
+```text
+three-tier-arch-demo/
+├── venv/             <-- (Large files live here)
+├── robot-shop-chart/ <-- (Actual Chart.yaml lives here)
